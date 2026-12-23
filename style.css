@@ -86,7 +86,11 @@
 .profile-img {
     width: 100%;
     max-width: 500px;
-    
+    transition: transform 0.3s ease;
+}
+
+.profile-img:hover {
+    transform: translateY(-4px);
 }
 
 
@@ -113,4 +117,117 @@
 .card:hover
 {
     transform: scale(1.05);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+section[id] {
+    scroll-margin-top: 5rem;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.card,
+.about-card {
+    color: #f8fafc;
+    border-radius: 16px;
+}
+
+.card img {
+    max-height: 320px;
+    object-fit: cover;
+}
+
+.form-control {
+    color: #fff !important;
+    border-color: #465064;
+}
+
+.form-control::placeholder {
+    color: #aeb8c8;
+}
+
+.form-control:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 0.2rem rgb(139 92 246 / 25%);
+}
+
+.contact-status {
+    min-height: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.contact-status.is-success {
+    color: #86efac;
+}
+
+.contact-status.is-error {
+    color: #fca5a5;
+}
+
+.contact-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.site-footer {
+    background: #07152f;
+    color: #b8b8c7;
+}
+
+.site-footer a {
+    color: #c4a8ff;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    color: #fff;
+}
+
+@media (max-width: 767.98px) {
+    .home-section h1 {
+        font-size: clamp(2.25rem, 9vw, 3.125rem);
+    }
+
+    .profession {
+        font-size: clamp(1.5rem, 6vw, 2.125rem);
+    }
+
+    .description {
+        font-size: 1rem;
+    }
+
+    .welcome-badge {
+        font-size: 0.95rem;
+    }
+
+    .profile-img {
+        max-width: 360px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }

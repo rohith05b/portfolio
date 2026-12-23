@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title description">
+  <title id="title">Robo Race project placeholder</title>
+  <desc id="description">A stylized robotics race track illustration.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#111b35"/>
+      <stop offset="1" stop-color="#251344"/>
+    </linearGradient>
+    <linearGradient id="track" x1="0" x2="1">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="650" fill="url(#background)"/>
+  <path d="M110 515h270c80 0 115-60 115-125s35-125 115-125h480" fill="none" stroke="#394361" stroke-linecap="round" stroke-width="92"/>
+  <path d="M110 515h270c80 0 115-60 115-125s35-125 115-125h480" fill="none" stroke="url(#track)" stroke-dasharray="24 22" stroke-linecap="round" stroke-width="10"/>
+  <g transform="translate(520 265)">
+    <rect x="-45" y="-25" width="90" height="52" rx="14" fill="#f8fafc"/>
+    <rect x="-29" y="-13" width="58" height="27" rx="8" fill="#7c3aed"/>
+    <circle cx="-24" cy="31" r="13" fill="#0b1020"/>
+    <circle cx="24" cy="31" r="13" fill="#0b1020"/>
+    <path d="M0-25v-27m-20 0h40" stroke="#22d3ee" stroke-linecap="round" stroke-width="8"/>
+  </g>
+  <text x="84" y="115" fill="#f8fafc" font-family="Arial,sans-serif" font-size="54" font-weight="700">ROBO RACE</text>
+  <text x="88" y="165" fill="#c4b5fd" font-family="Arial,sans-serif" font-size="24">Project preview</text>
+</svg>

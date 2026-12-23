@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: rohith-b-portfolio
+    runtime: node
+    plan: 0.5c-512mb
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_SECURE
+        value: "true"
+      - key: SMTP_USER
+        value: malarohith0@gmail.com
+      - key: SMTP_PASS
+        sync: false
+      - key: CONTACT_RECEIVER
+        value: malarohith0@gmail.com
