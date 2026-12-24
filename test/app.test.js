@@ -40,6 +40,12 @@ test("serves the portfolio without exposing environment files", async () => {
   assert.equal(envFile.status, 404);
 });
 
+test("serves the portfolio project preview image", async () => {
+  const image = await fetch(`${baseUrl}/images/portfolio-preview.png`);
+  assert.equal(image.status, 200);
+  assert.match(image.headers.get("content-type"), /image\/png/);
+});
+
 test("allows only the configured cross-origin frontend", async () => {
   const allowed = await fetch(baseUrl, {
     headers: { Origin: "https://portfolio.rohith05b.com" },
