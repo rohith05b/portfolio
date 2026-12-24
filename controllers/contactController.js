@@ -1,13 +1,13 @@
 const {
   isEmailConfigured,
-  missingSmtpSettings,
+  missingResendSettings,
   sendContactEmail,
 } = require("../config/emailConfig");
 
 async function submitContact(request, response) {
   if (!isEmailConfigured) {
     console.error(
-      `Contact email is not configured. Missing settings: ${missingSmtpSettings.join(", ")}`
+      `Contact email is not configured. Missing settings: ${missingResendSettings.join(", ")}`
     );
     return response.status(500).json({
       error: "Email configuration or delivery failed. Please try again later.",
@@ -22,8 +22,8 @@ async function submitContact(request, response) {
     });
   } catch (error) {
     console.error(
-      "Contact email delivery failed. SMTP error code:",
-      error.code || error.responseCode || "unknown"
+      "Contact email delivery failed. Resend error code:",
+      error.code || error.name || "unknown"
     );
     return response.status(500).json({
       error: "Email configuration or delivery failed. Please try again later.",

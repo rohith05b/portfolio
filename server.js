@@ -2,8 +2,7 @@ require("dotenv").config();
 
 const {
   isEmailConfigured,
-  missingSmtpSettings,
-  verifySmtpConnection,
+  missingResendSettings,
 } = require("./config/emailConfig");
 const app = require("./app");
 
@@ -19,19 +18,9 @@ const server = app.listen(port, host, () => {
 
   if (!isEmailConfigured) {
     console.error(
-      `SMTP configuration incomplete. Missing settings: ${missingSmtpSettings.join(", ")}`
+      `Resend configuration incomplete. Missing settings: ${missingResendSettings.join(", ")}`
     );
-    return;
   }
-
-  verifySmtpConnection()
-    .then(() => console.log("SMTP connection verified."))
-    .catch((error) => {
-      console.error(
-        "SMTP connection verification failed. Error code:",
-        error.code || error.responseCode || "unknown"
-      );
-    });
 });
 
 server.on("error", (error) => {

@@ -1,18 +1,15 @@
 const assert = require("node:assert/strict");
 const { after, before, test } = require("node:test");
 
-process.env.SMTP_HOST = "";
-process.env.SMTP_USER = "";
-process.env.SMTP_PASS = "";
-process.env.SMTP_PASSWORD = "";
+process.env.RESEND_API_KEY = "";
 process.env.CONTACT_RECEIVER = "";
 process.env.CONTACT_TO = "";
 process.env.CORS_ORIGIN = "https://portfolio.example.test";
 
 const app = require("../app");
 const {
-  missingSmtpSettings,
-  verifySmtpConnection,
+  missingResendSettings,
+  sendContactEmail,
 } = require("../config/emailConfig");
 
 let server;
@@ -89,7 +86,7 @@ test("rejects honeypot submissions", async () => {
   assert.equal(response.status, 400);
 });
 
-test("reports missing SMTP settings without exposing credentials", async () => {
+test("reports missing Resend settings without exposing credentials", async () => {
   const response = await fetch(`${baseUrl}/api/contact`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -108,16 +105,24 @@ test("reports missing SMTP settings without exposing credentials", async () => {
     result.error,
     "Email configuration or delivery failed. Please try again later."
   );
-  assert.ok(missingSmtpSettings.includes("SMTP_PASS"));
-  assert.ok(!JSON.stringify(result).includes("SMTP_PASS"));
+  assert.ok(missingResendSettings.includes("RESEND_API_KEY"));
+  assert.ok(!JSON.stringify(result).includes("RESEND_API_KEY"));
 });
 
-test("skips SMTP verification and explains missing credentials", async () => {
-  await assert.rejects(verifySmtpConnection(), (error) => {
-    assert.equal(error.code, "SMTP_NOT_CONFIGURED");
-    assert.match(error.message, /SMTP_PASS/);
-    return true;
-  });
+test("rejects email delivery when Resend is not configured", async () => {
+  await assert.rejects(
+    sendContactEmail({
+      name: "Visitor",
+      email: "visitor@example.com",
+      subject: "Question",
+      message: "Hello",
+    }),
+    (error) => {
+      assert.equal(error.code, "RESEND_NOT_CONFIGURED");
+      assert.match(error.message, /RESEND_API_KEY/);
+      return true;
+    }
+  );
 });
 
 test("rate limits repeated contact requests", async () => {

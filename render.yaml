@@ -9,15 +9,7 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: SMTP_HOST
-        value: smtp.gmail.com
-      - key: SMTP_PORT
-        value: "465"
-      - key: SMTP_SECURE
-        value: "true"
-      - key: SMTP_USER
-        value: malarohith0@gmail.com
-      - key: SMTP_PASS
+      - key: RESEND_API_KEY
         sync: false
       - key: CONTACT_RECEIVER
         value: malarohith0@gmail.com

@@ -1,12 +1,13 @@
 # Rohith B — Portfolio
 
-Responsive portfolio website with a Node.js/Express contact API and Gmail
-SMTP delivery.
+Responsive portfolio website with a Node.js/Express contact API and Resend
+email delivery.
 
 ## Requirements
 
 - Node.js 22 or newer
-- A Gmail App Password for sending contact notifications
+- A Resend API key
+- A recipient email address in `CONTACT_RECEIVER`
 
 ## Run locally
 
@@ -24,9 +25,10 @@ if (-not (Test-Path .env)) {
 notepad .env
 ```
 
-Set `SMTP_PASS` to your Gmail App Password in `.env`, then start the server.
-The example has the complete required variable names and does not contain a
-password:
+Set `RESEND_API_KEY` to your Resend API key and `CONTACT_RECEIVER` to the inbox
+that should receive portfolio messages. Keep the key in this server-side `.env`
+file; never put it in `client.js`, other frontend files, or a public repository.
+Then start the server:
 
 ```powershell
 npm start
@@ -36,36 +38,29 @@ Open [http://localhost:3000](http://localhost:3000). For automatic restarts
 during development, use `npm run dev`. The Express server serves the portfolio
 and `/api/contact` from one origin; do not use a static-only preview server.
 
-If you already have a `.env`, do not replace it; update its settings without
-deleting existing values. The mail configuration also accepts the earlier
-`SMTP_PASSWORD` and `CONTACT_TO` names as aliases for `SMTP_PASS` and
-`CONTACT_RECEIVER`.
+## Resend sender setup
 
-## Gmail SMTP
+The backend sends with `Rohith B Portfolio <onboarding@resend.dev>` by default,
+which is Resend's valid onboarding sender. Resend limits that sender to
+recipients verified in your Resend account. For general delivery, verify a
+domain in Resend and set the optional `RESEND_FROM` environment variable to an
+address on that domain, for example
+`Rohith B Portfolio <contact@yourdomain.com>`.
 
-Set `SMTP_USER` to the verified Gmail account that sends the email and
-`CONTACT_RECEIVER` to the inbox that receives messages. For Gmail, create an
-[App Password](https://support.google.com/accounts/answer/185833) with
-2-Step Verification enabled and use it as `SMTP_PASS`. Do not use your normal
-Gmail password, commit `.env`, or share the App Password. Port 465 uses secure
-SMTP (`SMTP_SECURE=true`).
-
-The backend sends both plain-text and escaped HTML email, uses the verified
-Gmail account as `From`, and sets the visitor's address as `Reply-To`. It does
-not return a success response unless Nodemailer reports that the email was
-accepted. SMTP delivery still needs to be configured and tested with your
-App Password.
+The visitor's email is set as `Reply-To`; email content is sent as both
+plain-text and escaped HTML. The API only reports success after Resend accepts
+the send request.
 
 ## Contact API
 
 `POST /api/contact` accepts JSON with `name`, `email`, `subject`, `message`,
 and the empty honeypot field `website`. It validates field types and lengths,
 limits requests to five per IP per 15 minutes, and returns JSON errors for
-invalid submissions (HTTP 400), rate limits, or SMTP configuration/delivery
-failures (HTTP 500). It returns HTTP 200 only after Nodemailer confirms delivery.
-The frontend uses a relative API URL and is served by Express from the same
-origin. If you host it separately, set `CORS_ORIGIN` to that exact trusted
-frontend origin; do not use a wildcard.
+invalid submissions (HTTP 400), rate limits (HTTP 429), or Resend
+configuration/delivery failures (HTTP 500). It returns HTTP 200 only after
+Resend accepts the message. The frontend calls the existing endpoint and does
+not contain or need the Resend API key. If you host it separately, set
+`CORS_ORIGIN` to that exact trusted frontend origin; do not use a wildcard.
 
 ## Tests
 
@@ -75,21 +70,28 @@ npm audit
 ```
 
 The tests cover static-file protection, CSP headers, CORS allowlisting, input
-validation, honeypot rejection, SMTP configuration handling, and rate limiting.
-They do not claim to verify email delivery; submit a real test message after
-setting a fresh App Password.
+validation, honeypot rejection, missing Resend configuration, and rate
+limiting. They do not claim to verify email delivery; submit a real test
+message after configuring Resend.
 
 ## Deploy to Render
 
-The root `render.yaml` configures a Node web service, production environment,
-and prompts for `SMTP_PASS` as a private secret. The selected always-on Render
-plan may be paid; check current pricing before applying it.
+The root `render.yaml` configures a Node web service and prompts for
+`RESEND_API_KEY` as a private secret. The selected always-on Render plan may be
+paid; check current pricing before applying it.
 
-1. Push the repository to GitHub. Do not commit `.env`.
-2. In Render, create a **Blueprint** and connect the repository.
-3. Enter your Gmail App Password for `SMTP_PASS` when prompted and apply the
-   Blueprint.
-4. Open the public `onrender.com` URL and submit a real test message.
+1. Create a Resend account and an API key. For production delivery, verify a
+   sending domain in Resend and configure the required DNS records.
+2. Push the repository to GitHub. Do not commit `.env`.
+3. In Render, create a **Blueprint** and connect the repository.
+4. Enter the API key when prompted for `RESEND_API_KEY`. Confirm
+   `CONTACT_RECEIVER` is the inbox where you want messages delivered.
+5. If you verified a sending domain, add `RESEND_FROM` in the Render service
+   environment using an address on that verified domain. Without it, the
+   onboarding sender works only for verified recipients.
+6. Apply the Blueprint, open the public `onrender.com` URL, and submit a real
+   test message.
 
-You need your own GitHub and Render account to publish the site. Render
+Never put `RESEND_API_KEY` in frontend code or expose it in browser requests.
+Render injects it into the Node.js server environment at runtime. Render
 terminates HTTPS for the public site. Add a custom domain in Render if desired.
