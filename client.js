@@ -1,5 +1,34 @@
 const contactForm = document.querySelector("#contact-form");
 const navCollapse = document.querySelector("#navbarNav");
+const revealTargets = document.querySelectorAll(
+  ".about-card, #projects .card, #education .card, #experience .card, #contact .card"
+);
+const prefersReducedMotion =
+  window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (
+  revealTargets.length &&
+  !prefersReducedMotion &&
+  "IntersectionObserver" in window
+) {
+  document.documentElement.classList.add("motion-enabled");
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+  );
+
+  revealTargets.forEach((target) => {
+    target.classList.add("reveal-on-scroll");
+    revealObserver.observe(target);
+  });
+}
 
 if (navCollapse && window.bootstrap) {
   navCollapse.querySelectorAll(".nav-link").forEach((link) => {
