@@ -22,8 +22,12 @@ async function submitContact(request, response) {
     });
   } catch (error) {
     console.error(
-      "Contact email delivery failed. Resend error code:",
-      error.code || error.name || "unknown"
+      "Contact email delivery failed.",
+      {
+        provider: "Resend",
+        code: error.code || error.name || "unknown",
+        statusCode: error.statusCode || "unknown",
+      }
     );
     return response.status(500).json({
       error: "Email configuration or delivery failed. Please try again later.",

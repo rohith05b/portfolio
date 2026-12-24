@@ -70,6 +70,7 @@ async function sendContactEmail({ name, email, subject, message }) {
   if (result.error) {
     const error = new Error("Resend rejected the contact email.");
     error.code = result.error.name || "RESEND_API_ERROR";
+    error.statusCode = result.error.statusCode;
     throw error;
   }
 }

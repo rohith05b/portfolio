@@ -4,7 +4,7 @@ const { after, before, test } = require("node:test");
 process.env.RESEND_API_KEY = "";
 process.env.CONTACT_RECEIVER = "";
 process.env.CONTACT_TO = "";
-process.env.CORS_ORIGIN = "https://portfolio.example.test";
+process.env.CORS_ORIGIN = "https://portfolio.rohith05b.com";
 
 const app = require("../app");
 const {
@@ -42,12 +42,27 @@ test("serves the portfolio without exposing environment files", async () => {
 
 test("allows only the configured cross-origin frontend", async () => {
   const allowed = await fetch(baseUrl, {
-    headers: { Origin: "https://portfolio.example.test" },
+    headers: { Origin: "https://portfolio.rohith05b.com" },
   });
   assert.equal(
     allowed.headers.get("access-control-allow-origin"),
-    "https://portfolio.example.test"
+    "https://portfolio.rohith05b.com"
   );
+
+  const preflight = await fetch(`${baseUrl}/api/contact`, {
+    method: "OPTIONS",
+    headers: {
+      Origin: "https://portfolio.rohith05b.com",
+      "Access-Control-Request-Method": "POST",
+      "Access-Control-Request-Headers": "content-type",
+    },
+  });
+  assert.equal(preflight.status, 204);
+  assert.equal(
+    preflight.headers.get("access-control-allow-origin"),
+    "https://portfolio.rohith05b.com"
+  );
+  assert.match(preflight.headers.get("access-control-allow-methods"), /POST/);
 
   const untrusted = await fetch(baseUrl, {
     headers: { Origin: "https://untrusted.example.test" },

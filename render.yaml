@@ -9,6 +9,8 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      - key: CORS_ORIGIN
+        value: https://portfolio.rohith05b.com
       - key: RESEND_API_KEY
         sync: false
       - key: CONTACT_RECEIVER
